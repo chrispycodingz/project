@@ -1,0 +1,62 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    - {{ card.name }}
+{% endblock %}
+
+{% block main %}
+<div class="container d-flex justify-content-center mt-5">
+    <div class="card shadow-lg" style="max-width: 450px; border: 12px solid #e0e0e0; border-radius: 20px; background-color: #f8f9fa;">
+        
+        <div class="card-header text-center bg-white border-bottom-0 pt-4">
+            <h2 class="h4 fw-bold mb-0 text-uppercase">{{ card.name }}</h2>
+            <p class="text-muted small mb-1">{{ card.set }} — #{{ card.number }}</p>
+            <div class="badge bg-primary p-2 px-3 mt-2">MARKETGRADE VALUATION</div>
+        </div>
+
+        <div class="card-body p-4 text-center">
+            <img src="{{ card.image }}" alt="{{ card.name }}" class="img-fluid rounded shadow-sm mb-3" style="max-height: 400px;">
+            
+            <h6 class="text-muted small text-uppercase fw-bold border-top pt-3 mb-3">Projected Graded Values</h6>
+            <div class="row g-2">
+                {% for grade, value in card.all_grades.items() %}
+                <div class="col-6">
+                    <div class="p-2 border rounded {% if grade == 'PSA 10' %}bg-success text-white shadow-sm{% else %}bg-light{% endif %}">
+                        <span class="small d-block" style="font-size: 0.7rem;">{{ grade }}</span>
+                        <strong class="d-block">${{ "{:,.2f}".format(value) }}</strong>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="card-footer bg-dark text-white p-4">
+            <div class="row align-items-center text-center">
+                <div class="col-12">
+                    <span class="text-uppercase small d-block mb-1" style="letter-spacing: 1px; color: #adb5bd;">Raw Ungraded Market Value</span>
+                    <h3 class="fw-bold mb-0 text-success">${{ "{:,.2f}".format(card.price) }}</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-3 bg-white rounded-bottom">
+            {% if not is_saved %}
+            <form method="post" action="/save">
+                <input name="name" type="hidden" value="{{ card.name }}">
+                <input name="set_name" type="hidden" value="{{ card.set }}"> 
+                <input name="price" type="hidden" value="{{ card.price }}">
+                <input name="image" type="hidden" value="{{ card.image }}">
+                <input name="pop_report" type="hidden" value="{{ card.pop_report }}">
+                <button type="submit" class="btn btn-success w-100 shadow-sm fw-bold">Add to Collection</button>
+            </form>
+            {% else %}
+            <a href="/collection" class="btn btn-outline-dark w-100">Back to Binder</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<p class="mt-4 text-muted small text-center">
+    Valuation Engine: <strong>Logarithmic Scarcity Scaling</strong> + <strong>Strict Hierarchical Waterfall</strong>
+</p>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<div class="container mt-4">
+    <h2 class="mb-4">My Saved Cards</h2>
+    <table class="table table-hover align-middle shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Card</th>
+                <th>Name</th>
+                <th>Market Value</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for card in cards %}
+            <tr>
+                <td>
+                    <img src="{{ card.image }}" width="70" height="98" 
+                    style="aspect-ratio: 2/3; object-fit: cover;" 
+                    class="rounded border shadow-sm" loading="lazy">
+                </td>
+                <td>
+                    <a href="/details/{{ card.id }}" rel="next" class="text-decoration-none text-dark fw-bold">
+                        {{ card.name }}
+                    </a>
+                </td>
+                <td>
+                    <div class="text-success fw-bold">${{ "{:,.2f}".format(card.graded_target_price | default(0)) }} <small class="text-muted">(PSA 10)</small></div>
+                    <div class="text-muted small">Raw: ${{ "{:,.2f}".format(card.price | default(0)) }}</div>
+                </td>
+                <td class="text-end">
+                    <form action="/delete/{{ card.id }}" method="post">
+                        <button class="btn btn-outline-danger btn-sm" type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

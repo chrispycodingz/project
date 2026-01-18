@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<div class="container py-4">
+    <h3 class="mb-4">Search Results for "{{ query }}"</h3>
+    <div class="row">
+        {% for card in cards %}
+        <div class="col-md-3 mb-4">
+            <div class="card h-100 shadow-sm text-center p-2">
+                <img src="{{ card.images.small }}" class="card-img-top" alt="{{ card.name }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ card.name }}</h5>
+                    <p class="text-muted small">{{ card.set.name }}</p>
+                    <a href="/quote/{{ card.id }}" class="btn btn-dark btn-sm">Select Card</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
