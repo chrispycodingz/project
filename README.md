@@ -20,9 +20,9 @@ Speed was a primary concern during development. To prevent API latency from affe
 ---
 ## Performance & Reliability Engineering
 ### 1. Database Indexing (B-Tree Optimization)
-To ensure the "Digital Binder" scales effectively, I implemented **B-Tree Indexing** on the `user_id` column of the `collection` table. This reduced the time complexity of collection lookups from $O(N)$ to $O(\log N)$, ensuring near-instant page loads even for high-volume users.
+To ensure the "Digital Binder" scales effectively, I implemented **B-Tree Indexing** on the user_id column of the collection table. This reduced the time complexity of collection lookups from $O(N)$ to $O(\log N)$, ensuring near-instant page loads even for high-volume users.
 ### 2. Defensive Programming & Data Sanitization
-The application implements strict **Input Sanitization** for API and database interactions. By utilizing `try/except` blocks and `NoneType` handling during type casting (e.g., converting Population Reports from empty strings to integers), the app prevents runtime `ValueErrors` caused by inconsistent external data.
+The application implements strict **Input Sanitization** for API and database interactions. By utilizing try/except blocks and NoneType handling during type casting (e.g., converting Population Reports from empty strings to integers), the app prevents runtime ValueErrors caused by inconsistent external data.
 ### 3. Concurrency and WAL Mode
 The database is configured with **Write-Ahead Logging (WAL)**. This allows the application to handle multiple simultaneous read requests (browsing the binder) while a write request (saving a card) is in progress, significantly improving responsiveness and preventing database locks.
 ---
@@ -33,13 +33,5 @@ The database is configured with **Write-Ahead Logging (WAL)**. This allows the a
 * **Frontend:** HTML5, CSS3 (Bootstrap 5), and JavaScript
 * **API:** Pokémon TCG SDK v2
 ### File Structure
-* **`app.py`**: The central controller. Manages user authentication, search routing, and the data-handling logic for the collection.
-* **`helpers.py`**: The engine of the app. Contains the `search` and `lookup` functions for API interaction and the core valuation logic, including the Logarithmic Scarcity Scaling and Waterfall Decay Algorithm. By separating business logic from routing, the codebase remains modular and maintainable.
-* **`templates/`**: Jinja2 HTML templates for all views, including the landing search page, card detail drill-down, and the Digital Binder collection interface.
-* **`static/`**: CSS stylesheets and JavaScript files responsible for the loading state UX and client-side interactivity.
-* **`marketgrade.db`**: The SQLite database storing user accounts and saved collection data, configured with WAL mode and B-Tree indexing for optimal read/write performance.
----
-## Design Decisions
-One of the most deliberate choices in this project was rejecting feature bloat in favour of precision. Many card valuation tools attempt to do too much — price history graphs, bulk imports, social features — and end up doing none of it well. Marketgrade is intentionally narrow in scope: find a card, understand its value across every grade, save it. That constraint forced cleaner code and a better user experience.
-
-The decision to store calculated graded values at save-time rather than re-computing them on each binder load was similarly intentional. It trades a small amount of storage for a significant gain in perceived performance — a worthwhile exchange for a collection tool that users return to repeatedly.
+* **[app.py](http://app.py)**: The central controller. Manages user authentication, search routing, and the data-handling logic for the collection.
+* **[helpers.py](http://helpers.py)**: The engine of the app. Contains the search and lookup functions for API interaction and the core valuation logic, including the Logarithmic Scarcity Scaling and Waterfall Decay Algorithm. By separating business logic from routing, the codebase remains modular and maintainable.
